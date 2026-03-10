@@ -1,0 +1,82 @@
+﻿<Window x:Class="WPFColors.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFColors"
+        mc:Ignorable="d"
+        Title="WPF Colors"
+        Height="500"
+        Width="1200">
+    <Grid Margin="5"
+          ShowGridLines="True">
+        <Grid.RowDefinitions>
+            <RowDefinition  Height="*"/>
+            <RowDefinition  Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0"
+                   Margin="10,0,0,10"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   Text="Egyszerű színmegadások WPF-ben"
+                   ></TextBlock>
+        <StackPanel Grid.Row="0"
+                    Margin="10,0,0,10"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+            <Rectangle 
+                Width="100" 
+                Height="100" 
+                Margin="10"
+                Fill="Blue"
+                ToolTip="Fill, hivatkozás a szín nevével"
+                ></Rectangle>
+            <Rectangle 
+                Width="100" 
+                Height="100" 
+                Margin="10"
+                Fill="#FA0000"
+                ToolTip="Hexa kód: piros szin"
+                ></Rectangle>
+            <Rectangle Width="100" Height="100" Margin="10">
+                <Rectangle.Fill>
+                    <SolidColorBrush Color="Yellow"/>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle x:Name="kod01" Width="100" Height="100" Margin="10"></Rectangle>
+            <Rectangle x:Name="kod02" Width="100" Height="100" Margin="10"></Rectangle>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+            <Rectangle Width="200" Height="200"
+                       Margin="5">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="Red"></GradientStop>
+                        <GradientStop Offset="0.334" Color="Red"></GradientStop>
+                        <GradientStop Offset="0.334" Color="White"></GradientStop>
+                        <GradientStop Offset="0.667" Color="White"></GradientStop>
+                        <GradientStop Offset="0.667" Color="Green"></GradientStop>
+                        <GradientStop Offset="1" Color="Green"></GradientStop>
+                    </LinearGradientBrush>        
+                </Rectangle.Fill>
+            </Rectangle>
+            <Ellipse Width="200" Height="200" Margin="5">
+                <Ellipse.Fill>
+                    <RadialGradientBrush Center="0.5,0.5" 
+                                         RadiusX="0.5" 
+                                         RadiusY="0.5">
+                        <GradientStop Offset="0" Color="Green"></GradientStop>
+                        <GradientStop Offset="0.334" Color="Green"></GradientStop>
+                        <GradientStop Offset="0.334" Color="White"></GradientStop>
+                        <GradientStop Offset="0.667" Color="White"></GradientStop>
+                        <GradientStop Offset="0.667" Color="Red"></GradientStop>
+                        <GradientStop Offset="1" Color="Red"></GradientStop>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+        </StackPanel>
+    </Grid>
+</Window>
